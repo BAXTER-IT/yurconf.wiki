@@ -18,9 +18,9 @@ There are several benefits of using GitHub as a storage for configuration files.
 
 In order to effectively use the advantages of Github with a Configuration Server, we would recommend to ensure several preconditions.
 
-1. A **git** command has to be available on the Configuration Server
-1. Secure keys authentication has to be configured between the Configuration Server host and a Git server
-1. The appropriate configuration repository has to be cloned into the CONFIG_REPOSITORY directory
+1. A **git** client has to be available on the Config_Server
+1. Secure authentication keys have to be configured between the Config_Server host and your chosen Git server source
+1. Your configuration repository (in your chosen Git server source) has to be cloned into the CONFIG_REPOSITORY directory of the Config_Server
 
 # Git Repository Layout
 
