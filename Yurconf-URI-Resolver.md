@@ -8,5 +8,4 @@ Samples of Processor Resource URI:
 
 Samples of Repository Resource URI:
 * `yurconf://repo@org.yurconf.log/log.xml` is a file _log.xml_ in repository root of processor _org.yurconf.log_
-* `yurconf://repo@/dir/my_file.xml` is a file _dir/my_file.xml_ in current processor's root repository
 * `yurconf:///topology.xml is a file` _topology.xml_ in global repositry root
