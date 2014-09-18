@@ -1,0 +1,1 @@
+this page describes the principles of querying the configuration at Yurconf Server.
