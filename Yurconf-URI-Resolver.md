@@ -20,7 +20,7 @@ If you need a file from repository of your current processor, you do a relative 
 
 or a file withing a subdirectory:
 
-`<xsl:variable name="other_input" select="document('yurconf:subdir/deep/input.xml')/node()" />`
+`<xsl:variable name="other_input" select="document('yurconf:./subdir/deep/input.xml')/node()" />`
 
 
 ## Samples of Processor Resource URI
