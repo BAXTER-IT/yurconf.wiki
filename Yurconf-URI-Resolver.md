@@ -27,12 +27,12 @@ or a file withing a subdirectory:
 
 In order to import an XSL from other processor into your own stylesheet you can use the reference:
 
-`<xsl:import href="yurconf://processor@org.yurconf.log/log.xsl" />`
+`<xsl:import href="yurconf://@org.yurconf.log/log.xsl" />`
 
 this will resolve to a resource named _/log.xsl_ from processor _org.yurconf.log_
 
 You may also refer to the resources within a subdirectories:
 
-`<xsl:import href="yurconf://processor@org.yurconf.base/incl/repo.xsl" />`
+`<xsl:import href="yurconf://@org.yurconf.base/incl/repo.xsl" />`
 
 Note, that URI always points to the source processor.
