@@ -16,7 +16,10 @@ Important is that archive should contain an entry `META-INF/yurconf.processor.xm
 
 Descriptor's root element looks like:
 ```
-<descriptor xmlns="http://yurconf.org/descriptor" version="1.0" productId="org.yurconf.base" root="processor/">
+<descriptor xmlns="http://yurconf.org/descriptor" 
+    productId="org.yurconf.base" 
+    version="1.0" 
+    root="processor/">
 ```
 
 The root of JAR content is considered as processor resources root if not otherwise specified in descriptor file as `root` attribute. In the example above the JAR file contains a directory `processor/` that may list some XSLs or other resources which will be accessible for other processors.
@@ -25,5 +28,37 @@ If you want to hide the processor resources from being used by others, you may p
 
 # Using Maven
 
+In order to minimize the effort of packaging the processor you may be organized as a maven project and inherit lot of project configuration from the parent:
+```
+<parent>
+  <groupId>org.yurconf</groupId>
+  <artifactId>yurconf-processor-parent</artifactId>
+  <version>2.0</version>
+</parent>
+```
+
+This describes the behavior of different maven plugins.
+
+In addition to declaring the parent the POM file has to enable the packager plugin. The minimal POM code might look like:
+```
+<build>
+  ...
+  <plugins>
+    ...
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>rpm-maven-plugin</artifactId>
+    </plugin>
+    ...
+  </plugins>
+  ...
+</build>
+```
+Parent pom defines the necessary executions for this plugin which actually perform the packaging. 
+You may also consider enabling the plugin in a profile (as it is done in parent pom).
+
 # Examples
 
+You can always refer to some real examples of configuration processor projects at:
+- https://github.com/BAXTER-IT/yurconf/tree/master/processor-parent/demo
+- TODO add more 'standard' processors
