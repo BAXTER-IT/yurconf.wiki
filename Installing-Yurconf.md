@@ -13,14 +13,54 @@ The difference between the two layouts is a way where the components files get s
 
 The standard layout should be fine for most of the users. But if the environment policies restrict where the applications can be installed, then alternative layout is the choice.
 
+You install it typically by issuing the command:
+```
+sudo yum install yurconf-server
+```
+The package manager will try to resolve all necessary dependencies from the repositories (see below).
+
+Most of required dependencies are collected in a repository:
+`http://baxter.artifactoryonline.com/baxter/external-yum-repo`
+You can add it via the entries in /etc/yum.repos.d/some.repo
+```
+[baxter-external] 
+name=Repository with external opensource packages
+failovermethod=priority
+baseurl=http://baxter.artifactoryonline.com/baxter/external-yum-repo/
+enabled=1
+gpgcheck=0
+skip_if_unavailable=False
+```
+
 ### Standard RPM Layout
 
 This layout installs files in standard directories on linux file system. The configuration is stored in `/etc`, the binaries in `/usr/bin` and libraries go under `/usr/share/java`.
+
+Set up the repository in /etc/yum.repos.d/some.repo
+```
+[baxter-opensource] 
+name=Baxter opensource packages
+failovermethod=priority
+baseurl=http://baxter.artifactoryonline.com/baxter/opensource-yum-repos/std/
+enabled=1
+gpgcheck=0
+skip_if_unavailable=False
+```
 
 ### Alternative RPM Layout
 
 The alternative layout installs all the files within a single home directory. This is a relocatable package. By default, the installation root is `/opt/yurconf`, which can be changed for install.
 
+Set up the repository in /etc/yum.repos.d/some.repo
+```
+[baxter-opensource] 
+name=Baxter opensource packages
+failovermethod=priority
+baseurl=http://baxter.artifactoryonline.com/baxter/opensource-yum-repos/alt/
+enabled=1
+gpgcheck=0
+skip_if_unavailable=False
+```
 ## ...on Debian
 
 ## ...on other platforms
@@ -28,3 +68,11 @@ The alternative layout installs all the files within a single home directory. Th
 ## ...into a WebContainer
 
 # Installing Yurconf Client
+
+The procedure is very similar to installing the Yurconf Server. You specify the appropriate YUM repositories and issue the command:
+```
+sudo yum install yurconf-client
+```
+This will install Yurconf Client JARs into the directories:
+- `/usr/share/java/yurconf` for a standard layout
+- `INSTALL_ROOT/lib` if you choose alternative layout
