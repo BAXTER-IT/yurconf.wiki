@@ -65,6 +65,14 @@ skip_if_unavailable=False
 
 ## ...on other platforms
 
+Yurconf Server has a standalone distribution available. This is a tar.gz archive that contains almost everything needed to start Yurconf Server out of the box.
+The bundle contains all the library needed for Yurconf Server and the wrapper scripts to start application on unix-based or windows platform.
+
+- you download it from http://baxter.artifactoryonline.com/baxter/stable-plain-repos
+- then you extract the files into directory of your choice (let's call it YURCONF_HOME)
+- then you put required processors into YURCONF_HOME/lib/processor
+- and finally you launch server from YURCONF_HOME/bin directory
+
 ## ...into a WebContainer
 
 # Installing Yurconf Client
