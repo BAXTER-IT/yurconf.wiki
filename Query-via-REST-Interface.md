@@ -6,6 +6,7 @@ Client sends the HTTP request and receives the HTTP response with result.
 The idea is that every component knows what it is. By other words, the component knows that it is a Broadcast  (component) of PriceEngine (product). Does not matter where this information comes from, from the hardcoded values in code or from the resource file (see [Client API](https://github.com/BAXTER-IT/yurconf/wiki/Client-API)).
 When the application needs a configuration is sends a request to Yurconf Server, like:
 > Hi! I am a Broadcast from PriceEngine. Would you give me my logging configuration please?
+
 Or it can be something like:
 > Hi! I am an Monitoring Desktop from SystemTools. What is my JVM startup options?
 
