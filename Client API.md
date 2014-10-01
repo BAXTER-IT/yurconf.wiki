@@ -1,0 +1,1 @@
+This page describes the principles of querying the configuration at Yurconf Server from the Java code.
