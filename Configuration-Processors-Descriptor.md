@@ -1,4 +1,4 @@
-# Root element <descriptor>
+# Root element \<descriptor>
 
 The root element of configuration processor descriptor is:
 ```
@@ -20,3 +20,50 @@ Last attribute in this element is `root`, which defines the path within a proces
 <xsl:import href="yurconf://@org.yurconf.demo/hello.xsl" />
 ```
 This import will technically resolve to the file `processor/hello.xsl` from the demo processor JAR archive.
+
+# Processors block 
+
+All individual processors, which are part of the package are listed inside the `\<processors>...\</processors>` wrapper element. This one consists of one or more elements, like:
+```
+<processor class="org.yurconf.processor.impl.XSLTProcessor" type="hello">
+  <parameter name="stylesheet">hello.xsl</parameter>
+</processor>
+```
+The `\<processor>` element has two mandatory attributes:
+- `class` the implementation class of processor. This may be a class provided by current processor's JAR or by other processor's JAR. You may check the [list of Predefined Processor Classes](Predefined Processor Classes)
+- `type` is configuration type that is part of configuration request. See [this page](Query via REST Interface). The attribute should be unique withing the package. 
+
+Some processor may require the additional parameters. These are specified by nested `\<parameter>` elements. 
+
+# Upgrades
+
+Yurconf Server provides the possibility to automatically upgrade your configuration to new versions.
+
+TODO add detailed description of this sample:
+```
+<upgrades>
+        <from version="1.0" toVersion="2.0">
+            <add file="new/file.xml" />
+            <add file="inis/*.ini" />
+            <remove file="old.xml" />
+            <move file="old/input.xml" to="new/input2.xml" />
+            <move file="old/input.xml" to="new" />
+            <move regexp="regexp" to="regexp" />
+        </from>
+        <from version="2.0" toVersion="2.1">
+            <transform file="input.xml" stylesheet="upgrade_input_2.0_2.1.xsl" />
+            <transform regexp="input(\([^\)]+\))?\.xml" stylesheet="upgrade_input_2.0_2.1.xsl" />
+            <transform stylesheet="rename-in-jms.xsl" />
+        </from>
+        <from version="2.1" toVersion="3.0">
+
+        </from>
+        <from version="2.0" toVersion="3.0">
+
+        </from>
+    </upgrades>
+```
+
+Note, that automatical upgrade is switched off by default.
+
+If Yurconf Server detects that configuration respository is different version than the Configuration Processor  extects it will warn in the log. If the upgrade is switched on the server will try to upgrade the configuration files according to the upgrade rules.
