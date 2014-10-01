@@ -20,6 +20,16 @@ If you specify the relative path as the value, it is resolved from this configur
 
 Processor implementation prepares the complex input document for transformation. This document includes different data. A Document is created as an object, and it can be represented as following:
 ```
+<configuration-source xmlns="http://yurconf.org">
+  <request productId="..." componentId="..." type="..." base="...">
+    <variant id="..." />
+    <variant id="..." />
+    ...
+    <parameter id="...">...</parameter>
+    <parameter id="...">...</parameter>
+    ...
+  </request>
+</configuration-source>
 ```
 
 
