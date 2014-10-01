@@ -25,4 +25,6 @@ The alternative layout installs all the files within a single home directory. Th
 
 ## ...on other platforms
 
+## ...into a WebContainer
+
 # Installing Yurconf Client
