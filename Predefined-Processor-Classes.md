@@ -9,7 +9,7 @@ You may implement the stylesheet which transforms the combination of input reque
 
 The implementation class is `org.yurconf.processor.impl.XSLTProcessor`, which requires a `stylesheet` parameter.
 
-See [XSLTProcessor](processors/XSLTProcessor) for detailed description.
+See [XSLTProcessor](XSLTProcessor) for detailed description.
 
 # Original File
 
@@ -18,7 +18,7 @@ That should be very rare case, I assume, as you want the power of Yurconf transf
 
 Well, if static file is your case, then use class `org.yurconf.processor.impl.AsIsProcessor`. The file to be returned is specified by `file` request parameter.
 
-See more details on [AsIsProcessor](processors/AsIsProcessor).
+See more details on [AsIsProcessor](AsIsProcessor).
 
 # Bunch of Files
 
@@ -26,7 +26,7 @@ It is possible to get the set of files (a whole directory) from the configuratio
 
 If that is accidentally your case, use `org.yurconf.processor.impl.DirectoryProcessor` with request parameter `dir`.
 
-Detailed description of the processor here [DirectoryProcessor](processors/DirectoryProcessor).
+Detailed description of the processor here [DirectoryProcessor](DirectoryProcessor).
 
 # TODO 
 ...more standard processor can be added here
