@@ -32,5 +32,8 @@ Processor implementation prepares the complex input document for transformation.
 </configuration-source>
 ```
 
+As you would recognize the `\<variant>` and `\<parameter>` elements are optional and their presense is controlled explicitely by client request.
 
+Most interesting point here is the `base` attribute. This is a URL to the root of product configuration repository. Stylesheet may load files from the repository using the Yurconf URI syntax. 
 
+Please also check the helper stylesheets provided by `org.yurconf.base` processor package.
