@@ -1,6 +1,6 @@
 Yurconf URI has following form:
 
-`yurconf:[//[[repo@]<productId>]][<path>]`
+`yurconf:[//[[repo@]<productId>]]<path>`
 
 ## Samples of Repository Resource URI
 
