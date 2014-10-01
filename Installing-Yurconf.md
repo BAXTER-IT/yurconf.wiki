@@ -75,6 +75,25 @@ The bundle contains all the library needed for Yurconf Server and the wrapper sc
 
 ## ...into a WebContainer
 
+# Installing Configuration Processors
+
+## Processor RPMs
+
+The installation process should be strightforward if you use the linux package manager. So, you just set up YUM to use the repositories that provide necessary processors packages or you have the RPMs locally.
+
+We recommend installing the RPMs with help of YUM, which ensures the dependencies and consistence.
+
+Just run the `yum install <processorPackageName>` and you should be done. 
+
+## Standalone installation
+
+If you have installed Yurconf Server from tar.gz, then you just need to drop processor JAR files into the `YURCONF_HOME/lib/processors` directory.
+
+## General notes
+
+You better restart Yurconf server once processor packages are added, changed or removed.
+We will review the hot-deployment possibility in some future releases.
+
 # Installing Yurconf Client
 
 The procedure is very similar to installing the Yurconf Server. You specify the appropriate YUM repositories and issue the command:
