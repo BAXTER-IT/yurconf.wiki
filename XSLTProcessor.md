@@ -36,4 +36,9 @@ As you would recognize the `\<variant>` and `\<parameter>` elements are optional
 
 Most interesting point here is the `base` attribute. This is a URL to the root of product configuration repository. Stylesheet may load files from the repository using the Yurconf URI syntax. 
 
+In addition to this input, the processor also sets three transformation parameters:
+- configurationProductId
+- configurationVersion
+- configurationComponentId
+
 Please also check the helper stylesheets provided by `org.yurconf.base` processor package.
