@@ -22,7 +22,7 @@ Descriptor's root element looks like:
     root="../processor/">
 ```
 
-The root of JAR content is considered as processor resources root if not otherwise specified in descriptor file as `root` attribute. In the example above the JAR file contains a directory `processor/` that may list some XSLs or other resources which will be accessible for other processors. Note, that attribute must be a path which is relative to this descriptor.
+The root of JAR content is considered as processor resources root if not otherwise specified in descriptor file as `root` attribute. In the example above the JAR file contains a directory `processor/` that may list some XSLs or other resources which will be accessible for other processors. Note, that attribute must be a path which is relative to this descriptor or it should be an absolute path where the root is JAR root.
 
 If you want to hide the processor resources from being used by others, you may point that attribute to the empty or nonexisting path within a JAR file. But your processors may still access other resources in this archive using the typical Java way.
 
