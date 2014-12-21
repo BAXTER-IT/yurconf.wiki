@@ -105,3 +105,8 @@ inet6 fe80::250:56ff:fe87:22/64 scope link
 valid_lft forever preferred_lft forever
 
 Note that the virtual IP address is not bound on the backup HAProxy server lb2. You can test failover by disconnecting lb1 from the network or shutting down the keepalived service on lb1.
+
+
+TODO
+
+HAProxy configuration and check
