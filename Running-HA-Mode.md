@@ -25,10 +25,10 @@ Edit the Keepalived config file and make it look something like below:
 
 `#vim /etc/keepalived/keepalived.conf`
 
-> vrrp_script chk_haproxy {           # Requires keepalived-1.1.13
-> script "killall -0 haproxy"     # cheaper than pidof
-> interval 2                      # check every 2 seconds
-> weight 2                        # add 2 points of prio if OK
+> vrrp_script chk_haproxy {
+> script "killall -0 haproxy"
+> interval 2
+> weight 2  
 > }
 > vrrp_instance VI_1 {
 > interface eth0
