@@ -60,4 +60,17 @@ Edit the Keepalived config file and make it look something like below:
 > }
 
 
+Make sure and change the priority under the vrrp_instance to 100 on the backup HAProxy server “lb2″. Other than that parameter the rest of the keepalived.conf file should be identical on both lb1 and lb2. Also if you want to add additional virtual IP addresses for additional services/servers in your network simply add an IP address under the virtual_ipaddress directive.
+
+Now we need to configure the system to allow HAProxy to access shared virtual IP addresses. First make a backup of the _sysctl.conf_ file:
+
+`#cp /etc/sysctl.conf /etc/sysctl.conf.bak`
+
+Now add this line to the end of the _/etc/sysctl.conf_ file:
+
+`net.ipv4.ip_nonlocal_bind = 1`
+
+Now execute sysctl to apply the new parameter:
+
+`#sysctl -p`
 
