@@ -74,3 +74,34 @@ Now execute sysctl to apply the new parameter:
 
 `#sysctl -p`
 
+Start keepalived service
+`#service keepalived start`
+
+4. Check keepalived work.
+
+**Check lb1**
+
+Now let’s check to see if Keepalived is listening on the virtual IP address that we specified:
+
+`#ip addr sh eth0`
+
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 1000
+link/ether 00:50:56:87:00:0f brd ff:ff:ff:ff:ff:ff
+inet 192.168.20.11/24 brd 192.168.20.255 scope global eth0
+inet 192.168.20.20/32 scope global eth0
+inet6 fe80::250:56ff:fe87:f/64 scope link
+valid_lft forever preferred_lft forever
+
+Note that the virtual IP address is bound to network interface eth0.
+
+**Check lb2**
+
+`#ip addr sh eth0`
+
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 1000
+link/ether 00:50:56:87:00:22 brd ff:ff:ff:ff:ff:ff
+inet 192.168.20.12/24 brd 192.168.20.255 scope global eth0
+inet6 fe80::250:56ff:fe87:22/64 scope link
+valid_lft forever preferred_lft forever
+
+Note that the virtual IP address is not bound on the backup HAProxy server lb2. You can test failover by disconnecting lb1 from the network or shutting down the keepalived service on lb1.
