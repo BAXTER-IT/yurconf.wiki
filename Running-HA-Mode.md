@@ -107,6 +107,36 @@ valid_lft forever preferred_lft forever
 Note that the virtual IP address is not bound on the backup HAProxy server lb2. You can test failover by disconnecting lb1 from the network or shutting down the keepalived service on lb1.
 
 
-TODO
+## HA Proxy configuration.
 
-HAProxy configuration and check
+To provide proper HA work we need install haproxy and set it to listen all ips on both servers. 
+In this case we can balance load between servers and always deliver request from client to server
+
+# vi /etc/haproxy/haproxy.conf
+global
+        log 127.0.0.1 local0
+        maxconn 4096
+        daemon
+ 
+defaults
+        log global
+        mode http
+        option httplog
+        option dontlognull
+        retries 3
+        option redispatch
+        maxconn 2000
+        contimeout 5000
+        clitimeout 50000
+        srvtimeout 50000
+ 
+frontend http-in
+        bind *:80
+        default_backend servers
+ 
+backend servers
+        option httpchk OPTIONS /
+        option forwardfor
+        option http-server-close
+        server node1 192.168.20.11:4040 check inter 5000
+        server node2 192.168.20.12:4040 check inter 5000 
