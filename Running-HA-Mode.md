@@ -1,5 +1,5 @@
 
-## This page is intended to describe the general procedure to prepare HA system on CentOS 6 servers.
+### This page is intended to describe the general procedure to prepare HA system on CentOS 6 servers.
 
 ### **Pre-requisites**
 
